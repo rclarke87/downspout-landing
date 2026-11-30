@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Downspout: spare money runs downhill, so aim it</title>
+<meta name="description" content="Free, open-source, self-hosted. Downspout sends your monthly surplus into the right buckets in an order you set (buffer, debt, emergency fund, freedom fund). Not a budgeting app.">
+<meta property="og:title" content="Downspout: spare money runs downhill, so aim it">
+<meta property="og:description" content="A free, self-hosted tool that sends your surplus into the right buckets, in priority order, to build wealth and a freedom fund. Not a budgeting app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://downspout.spinstate.dev/">
+<meta property="og:image" content="https://downspout.spinstate.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://downspout.spinstate.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E6B58'/%3E%3Cpath d='M9 7h6v9h8v9' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Page">
+    <a href="#top" class="strong">Downspout</a>
+    <span class="links"><a href="#demo">Try it</a><a href="#app">The app</a><a href="#why">Why it works</a><a href="#idea">The rule</a><a href="#simple">Simple on purpose</a><a href="#run">Run it</a><a href="#faq">Questions</a><a href="https://github.com/rclarke87/downspout" rel="noopener">GitHub</a></span>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="copy">
+      <span class="eyebrow">Free · open source · self-hosted</span>
+      <h1>Spare money runs downhill. Aim it.</h1>
+      <p class="lede">Your balance is the scoreboard. Your <b>flow</b> is the game: what is left after costs, every month. Downspout sends it into the right buckets in an order you set (a typical one: a buffer, then debt, then an emergency fund, then your <b>freedom fund</b>) and puts a date on each one. Once a month it tells you which transfers to make. That is the whole job.</p>
+      <p class="notbudget"><b>It is not a budgeting app.</b> It does not track what you buy or tell you what you may spend. It only decides where the leftover goes.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">See your flow</a>
+        <a class="btn" href="#run">Run it yourself</a>
+      </div>
+      <span class="tag">No bank login. No account. Your numbers stay on your server. About two minutes a month.</span>
+    </div>
+    <aside class="ledger anim" aria-label="Example monthly check-in (invented numbers)">
+      <div class="top"><span class="eyebrow">Monthly check-in</span><span class="tag">example numbers</span></div>
+      <div class="big">Move <span data-from="0" data-to="1000" data-at="1.5" data-dur="1.1" style="--at:1.5s">£1,000</span> in 1 transfer.</div>
+      <div class="row r1" style="--c:var(--c0)"><i></i><b>Current account</b><span class="amt">Full</span><span class="bar"><span style="width:100%;--from:0%;--d:.7s"></span></span><span class="sub"><span class="money" data-n="3000">£3,000</span> of <span class="money" data-n="3000">£3,000</span>: one month of pay always on hand.</span></div>
+      <div class="row r2" style="--c:var(--c1)"><i></i><b>Emergency fund</b><span class="amt">Move <span data-from="0" data-to="1000" data-at="1.5" data-dur="1.1" style="--at:1.5s">£1,000</span></span><span class="bar"><span style="width:56%;--from:44%;--d:1.5s"></span></span><span class="sub">Now <span data-from="4000" data-to="5000" data-at="1.5" data-dur="1.1" style="--at:1.5s">£5,000</span> of <span class="money" data-n="9000">£9,000</span>: six months of essentials.</span></div>
+      <div class="row r3" style="--c:var(--c4)"><i></i><b>Freedom fund</b><span class="amt">Nothing yet</span><span class="sub">Waits until the buckets above are full, then takes everything left.</span></div>
+    </aside>
+  </header>
+
+  <section id="for">
+    <span class="eyebrow">Who it is for</span>
+    <h2>Not for spendthrifts.</h2>
+    <div class="fors">
+      <div class="yes"><h3>It is for you if</h3>
+        <ul>
+          <li>You spend less than you earn, and something is left each month.</li>
+          <li>You would rather raise that gap than chase a better fund.</li>
+          <li>You like a date on every milestone: debt gone, a year of cover, freedom.</li>
+        </ul></div>
+      <div class="no"><h3>It is not for you if</h3>
+        <ul>
+          <li>Your spending rises to meet your pay, month after month.</li>
+          <li>Nothing is left at month end. Start with the spending side, then come back.</li>
+          <li>You want something to tell you what you may buy.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <span class="eyebrow">01 · Try it</span>
+    <h2>Move one number. Watch the date jump.</h2>
+    <p>Everything below is the planning engine from the Downspout app, running right here in your browser. Drag a slider and watch the date on the right: that is when your freedom fund first covers a year of essentials. Then pull a lever, and press <b>Play</b> to watch five years go by.</p>
+    <div class="demo" id="demoBox">
+      <div class="top">
+        <fieldset class="group"><legend>Your month</legend>
+          <div class="ctrl"><label for="pay">Take-home pay <b id="payV"></b></label><input id="pay" type="range" min="1500" max="8000" step="50" value="3000"></div>
+          <div class="ctrl"><label for="needs">Essential costs <b id="needsV"></b></label><input id="needs" type="range" min="500" max="5000" step="50" value="1500"></div>
+          <div class="ctrl"><label for="spend">Spending money <b id="spendV"></b></label><input id="spend" type="range" min="0" max="3000" step="50" value="500"></div>
+          <p class="warn" id="warn" hidden>Nothing is left over at these numbers. Lower your costs or raise your pay: the buckets only fill from what is left.</p>
+          <div><button type="button" class="small" id="reset">Reset</button></div>
+        </fieldset>
+        <div class="score" role="group" aria-label="Result">
+          <div class="sc"><span class="k">Your flow</span><b id="flowV"></b><span class="s" id="flowS"></span></div>
+          <div class="sc date"><span class="k">A year of essentials covered by</span><b id="dateV"></b><span class="s" id="dateS"></span></div>
+          <p class="why">Flow is what is left after costs and spending. It is the one number you can change if you focus.</p>
+        </div>
+      </div>
+
+      <div class="levwrap">
+        <p class="levhead"><b>Pull a lever.</b> The same nudge from three sides. Press one to try it.</p>
+        <div class="levers" id="levers"></div>
+      </div>
+
+      <details class="twists">
+        <summary>Add a twist: a card balance, a bonus, a repair bill, a different style</summary>
+        <div class="twistbody">
+          <div class="seg" role="radiogroup" aria-label="Starting style">
+            <label><input type="radio" name="style" value="lean"> Lean</label>
+            <label><input type="radio" name="style" value="balanced" checked> Balanced</label>
+            <label><input type="radio" name="style" value="comfortable"> Comfortable</label>
+          </div>
+          <p class="blurb" id="styleBlurb"></p>
+          <label class="sw"><input type="checkbox" id="card" checked> <span id="cardT"></span></label>
+          <div class="seg" role="radiogroup" aria-label="How the card is paid">
+            <label><input type="radio" name="debt" value="pot" checked> Save a payoff pot</label>
+            <label><input type="radio" name="debt" value="monthly"> <span id="monthlyT"></span></label>
+          </div>
+          <label class="sw"><input type="checkbox" id="bonus"> <span id="bonusT"></span></label>
+          <label class="sw"><input type="checkbox" id="repair"> <span id="repairT"></span></label>
+          <label class="sw">Currency <select id="cur" aria-label="Currency"><option>£</option><option>$</option><option>€</option></select></label>
+        </div>
+      </details>
+
+      <div class="when">
+        <div class="monthrow"><div class="mnow"><span>Looking at</span> <b id="monthV"></b> <span class="mn" id="monthN"></span></div><button type="button" class="play" id="play">Play five years</button></div>
+        <input id="scrub" type="range" min="1" max="60" step="1" value="1" aria-label="Month, 1 to 60">
+      </div>
+
+      <div class="flow" id="flow"></div>
+      <div class="stats" id="stats">
+        <div class="stat"><span class="k">Flow this month</span><span class="v" id="s1v"></span><span class="s" id="s1s"></span></div>
+        <div class="stat"><span class="k">Net worth</span><span class="v" id="s2v"></span><span class="s" id="s2s"></span></div>
+        <div class="stat"><span class="k">Freedom fund</span><span class="v" id="s3v"></span><span class="s" id="s3s"></span></div>
+        <div class="stat"><span class="k">Debt left</span><span class="v" id="s4v"></span><span class="s" id="s4s"></span></div>
+      </div>
+      <div class="miles"><span class="eyebrow">Dates at these numbers</span><ul class="log" id="log"></ul></div>
+      <p class="tag">Invented numbers. No tax and no investment growth modelled, so the dates are what flow alone buys. It shows where the money goes, not what it will earn.</p>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </div>
+    <p class="bridge"><b>Want it with your own numbers?</b> The app wraps this engine in a monthly check-in, a forecast and history. <a href="#app">See the app</a></p>
+  </section>
+
+  <section id="app">
+    <span class="eyebrow">02 · The app</span>
+    <h2>That was the engine. This is the app.</h2>
+    <p>Downspout is a small web app you run yourself. It wraps the same engine in what you need month to month: a check-in that lists your transfers, a forecast, history, and every number editable. These are the real screens, with sample data.</p>
+    <div class="appview" id="appview">
+      <div class="apptabs" role="tablist" aria-label="App screens">
+        <button type="button" role="tab" id="tab-checkin" aria-controls="shot-checkin" aria-selected="true">Check-in</button>
+        <button type="button" role="tab" id="tab-forecast" aria-controls="shot-forecast" aria-selected="false">Forecast</button>
+        <button type="button" role="tab" id="tab-buckets" aria-controls="shot-buckets" aria-selected="false">Buckets and debts</button>
+      </div>
+      <figure role="tabpanel" id="shot-checkin" aria-labelledby="tab-checkin">
+        <div class="shot" tabindex="0"><img src="/app/checkin.webp" width="1280" height="1480" loading="lazy" alt="The Check-in screen: a box per balance on the left, and on the right the transfers to make this month, in order, with tick boxes."></div>
+        <figcaption>Type your balances. It lists the transfers to make, in order, and tells you whether you are ahead of or behind plan.</figcaption>
+      </figure>
+      <figure role="tabpanel" id="shot-forecast" aria-labelledby="tab-forecast">
+        <div class="shot" tabindex="0"><img src="/app/forecast.webp" width="1280" height="1830" loading="lazy" alt="The Forecast screen: a month slider with a Play button, a tank for every bucket and debt, where the month's money went, and a list of milestone dates."></div>
+        <figcaption>Scrub forward month by month. A tank for every bucket and debt, and a date for every milestone.</figcaption>
+      </figure>
+      <figure role="tabpanel" id="shot-buckets" aria-labelledby="tab-buckets">
+        <div class="shot" tabindex="0"><img src="/app/buckets.webp" width="1280" height="2162" loading="lazy" alt="The Buckets screen: each bucket with its name, priority, weight, limits and monthly cap, and buttons to add a bucket."></div>
+        <figcaption>Your order, your limits, your split. Add buckets and debts, and plan one-off bills and windfalls.</figcaption>
+      </figure>
+    </div>
+    <p class="tag">Sample data. The app works in £, $ and €.</p>
+    <div class="cta"><a class="btn primary" href="#run">Run it yourself</a><a class="btn" href="https://github.com/rclarke87/downspout/blob/main/README.md" rel="noopener">Read the README</a></div>
+  </section>
+
+  <section id="why">
+    <span class="eyebrow">03 · Why it works</span>
+    <h2>Watch the flow, not the balance.</h2>
+    <div class="cols">
+      <p class="pull">A balance moves slowly. A flow is the part you control.</p>
+      <div class="stack">
+        <p>A balance is a scoreboard. It only tells you what already happened. The flow is the game: the gap between what comes in and what goes out, every month. It is the one number you can change if you focus.</p>
+        <p>That is why the demo moves so much. Take <span class="money" data-n="200">£200</span> off your essentials and two things happen: more flows in, and the finish line gets closer, because a year of essentials costs less to cover. At the demo's starting numbers that is nine months sooner. The same <span class="money" data-n="200">£200</span> from spending money, or from a raise, only does the first, and gets you there five months sooner.</p>
+        <p>That is what builds F-you money: a pile big enough to walk away from a job, a boss or a bad deal. You do not get there by chasing a better interest rate. You get there by raising the flow, then aiming every pound of it in order. Downspout does the aiming, and puts a date on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="idea">
+    <span class="eyebrow">04 · The rule</span>
+    <h2>One rule: fill the first bucket, then spill into the next.</h2>
+    <div class="cols">
+      <p class="pull">Money pours down through your priorities, in the order you chose.</p>
+      <div class="stack">
+        <p>Each payday, whatever is left after your costs flows into your first bucket until it is full. What it cannot hold spills into the second, and so on down the line. The last bucket has no limit, so it takes whatever remains.</p>
+        <p>You decide the order and what "full" means. A bucket is full at a fixed amount, a number of months of pay, a number of months of essentials, or the balance of a debt. That one rule gives you a plan you can follow without thinking, and a date for every milestone.</p>
+      </div>
+    </div>
+    <dl class="rules">
+      <dt>Priority</dt><dd>Priority 1 fills first, then 2, and so on. Your emergency fund comes before investing because you said so.</dd>
+      <dt>Full</dt><dd>Each bucket has a limit: a fixed amount, months of pay, months of essentials, or the balance of a debt. A bucket with several limits uses the largest.</dd>
+      <dt>Spill</dt><dd>Whatever a full bucket cannot take flows on to the next priority. Nothing is lost.</dd>
+      <dt>Sharing</dt><dd>Sometimes two buckets matter equally. Give them the same priority and they fill together, each taking a share of whatever reaches them. A goals fund and a freedom fund with weights 1 and 3 take a quarter and three quarters. You set the weights, so 50:50, 1 to 9 or anything else is one number per bucket, changeable at any time. If one bucket fills, the other takes its unused share.</dd>
+      <dt>Monthly cap</dt><dd>Some accounts only take so much a month. Say so, and the rest keeps moving.</dd>
+      <dt>Debts</dt><dd>Add as many as you have, each with its own balance, interest rate and minimum payment. The minimum leaves every payday and interest accrues every month, so each debt shrinks every month. To pay one down faster, raise its payment and it comes out before anything else. Or give it a payoff pot: spare money fills the pot until it covers what you owe, then pays it off in one go. The pot is optional, and a cleared debt's payment is freed up for the next bucket.</dd>
+      <dt>Down as well as up</dt><dd>Spent from a bucket? Type the lower balance at the next check-in and the same rules refill it. Know a bill is coming? Plan it and watch the forecast dip and recover.</dd>
+    </dl>
+  </section>
+
+  <section id="simple">
+    <span class="eyebrow">05 · Simple on purpose</span>
+    <h2>Own less, owe less, need less. Then aim what is left.</h2>
+    <div class="cols">
+      <p class="pull">The cheapest way to reach your freedom fund is a smaller monthly bill to cover.</p>
+      <div class="stack">
+        <p>Downspout can only aim what you leave it. So the biggest lever sits outside the tool, in the bills you choose to carry. Every pound you stop needing is a pound you never have to earn.</p>
+        <p>The tool follows its own advice. One rule. No bank sync, no categories, no app store, no subscription, and nothing to run but one container. A feature has to survive that test to get in, and most do not.</p>
+        <p>Want to work on the spending side first? These two have helped a lot of people:</p>
+        <ul class="books">
+          <li><a href="https://yourmoneyoryourlife.com" rel="noopener"><b>Your Money or Your Life</b></a> <span>Vicki Robin and Joe Dominguez. Money as life energy, and a way to see what you really trade for it.</span></li>
+          <li><a href="https://earlyretirementextreme.com" rel="noopener"><b>Early Retirement Extreme</b></a> <span>Jacob Lund Fisker. Treat spending as the main variable and skills as the asset.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="month">
+    <span class="eyebrow">06 · Once a month</span>
+    <h2>Think about money hard, briefly, so you can stop.</h2>
+    <div class="cols">
+      <p class="pull">Endless optimising is not a plan.</p>
+      <div class="stack">
+        <p>I used to juggle where my money should go in my head, all month. It was stress, a niggling anxiety and endless optimising, with no real plan underneath it. Downspout is the plan.</p>
+        <p>You decide the order once. After that, a month is three small steps, and it ends.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div><span class="n">Step 1</span><h3>Type your balances</h3><p>Your current account after payday, plus any debt balances. Every other box assumes what the plan expected, unless you type over it.</p></div>
+      <div><span class="n">Step 2</span><h3>Make the transfers</h3><p>It lists them in order, with amounts. Tick each as you make it. Until every one is ticked, the month stays a draft.</p></div>
+      <div><span class="n">Step 3</span><h3>Close the tab</h3><p>Progress against plan, milestone dates and a forecast are there if you want them. You do not have to look. The month is done, and nothing needs carrying until next payday.</p></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <span class="eyebrow">07 · Run it yourself</span>
+    <h2>One container, one volume, always private.</h2>
+    <p>You need Docker. New to it? Docker's own <a href="https://docs.docker.com/get-docker/" rel="noopener">install guide</a> takes you from nothing to a working setup on Windows, Mac or Linux. The image is built for amd64 and arm64, so it runs on Intel and Apple silicon Macs, Windows and Linux PCs, a 64-bit Raspberry Pi, a Synology or a server: anywhere Docker runs. The first visit asks you to choose a password and walks you through setup in about 90 seconds.</p>
+    <div class="code"><button type="button" class="small" data-copy="compose">Copy</button><pre id="compose">services:
+  downspout:
+    image: ghcr.io/rclarke87/downspout:latest
+    restart: unless-stopped
+    ports: ["8210:8210"]
+    volumes: ["downspout-data:/data"]
+volumes:
+  downspout-data:</pre></div>
+    <p>Then <code>docker compose up -d</code> and open <code>http://localhost:8210</code>. For ports, backups and upgrades, see the <a href="https://github.com/rclarke87/downspout/blob/main/docs/SELF-HOSTING.md" rel="noopener">self-hosting guide</a>.</p>
+    <div class="facts">
+      <div><b>Private</b><span>SQLite file on your disk. No analytics, no update check, no third-party fonts or scripts.</span></div>
+      <div><b>Locked down</b><span>Password login (argon2id), non-root, read-only filesystem, strict content security policy.</span></div>
+      <div><b>Yours</b><span>AGPL-3.0. Export everything as JSON or CSV whenever you like.</span></div>
+    </div>
+    <div class="cta"><a class="btn primary" href="https://github.com/rclarke87/downspout" rel="noopener">View on GitHub</a><a class="btn" href="https://github.com/rclarke87/downspout/blob/main/README.md" rel="noopener">Read the README</a></div>
+  </section>
+
+  <section id="faq">
+    <span class="eyebrow">08 · Questions</span>
+    <h2>Answered flatly.</h2>
+    <div class="faq">
+      <details open><summary><span class="q">Q</span>Is this a budgeting app?</summary><div class="a">No. A budget decides what you may spend. Downspout starts after the spending: it takes what is left and decides where it goes. It never categorises a transaction.</div></details>
+      <details><summary><span class="q">Q</span>Does it connect to my bank?</summary><div class="a">No. You type one number a month. That keeps you in the loop, and a plan you touch is a plan you understand.</div></details>
+      <details><summary><span class="q">Q</span>Where does my data live?</summary><div class="a">In one SQLite file on the server you run. No account, no cloud, no telemetry. Backup and restore are a button each.</div></details>
+      <details><summary><span class="q">Q</span>Is it for me if I like spending?</summary><div class="a">Only if you still spend less than you earn. Downspout cannot create a flow, it can only aim one. If your spending rises to meet your pay, nothing builds and nothing here will fix that. Setup offers a Lean, a Balanced and a Comfortable starting style, and you can change every number afterwards.</div></details>
+      <details><summary><span class="q">Q</span>Can I change the order and the numbers?</summary><div class="a">All of it: priorities, weights, limits, monthly caps. Add or archive buckets and debts. The only fixed rule is that there is exactly one current account.</div></details>
+      <details><summary><span class="q">Q</span>Is it financial advice?</summary><div class="a">No. It is a planning aid that applies the rules you choose. It does not move money, and it does not know your tax position. The starting styles are sensible defaults, not recommendations.</div></details>
+      <details><summary><span class="q">Q</span>What does it cost?</summary><div class="a">Nothing. It is free and open source. After a few check-ins it shows a small, dismissible "buy me a beer" card, at most every two months, and you can turn it off with one environment variable. Nothing is locked behind it.</div></details>
+      <details><summary><span class="q">Q</span>What if nothing is left over yet?</summary><div class="a">Then start with the spending side (the books above) and come back when something is. The demo's warning is the same message: no flow, no freedom fund.</div></details>
+    </div>
+  </section>
+
+  <section id="beer">
+    <span class="eyebrow">09 · A beer</span>
+    <h2>If it helps, buy me a beer.</h2>
+    <div class="cols">
+      <p class="pull">I built it for myself. It really helped.</p>
+      <div class="stack">
+        <p>Downspout is free, with nothing locked behind a payment. I put it out in the hope it does the same for you.</p>
+        <p>If it earns a place in your month, a beer is a lovely way to say thanks. If not, no pressure, and nothing changes.</p>
+        <div class="cta"><a class="btn primary" href="https://ko-fi.com/spinstatedev" rel="noopener">Buy me a beer 🍺</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <span class="eyebrow">Start</span>
+    <h2>Somebody is waiting at the bottom of your month with their hand out. Get there first.</h2>
+    <div class="cta"><a class="btn primary" href="#run">Run it yourself</a><a class="btn" href="#demo">See your flow</a></div>
+  </section>
+
+  <footer>
+    <p>Downspout is free software, licensed <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0-or-later</a>. Built by one person who prefers self-hosting to subscriptions. Every number on this page is invented, and nothing here is financial advice.</p>
+    <p><a href="https://github.com/rclarke87/downspout" rel="noopener">Source</a> · <a href="https://github.com/rclarke87/downspout/issues" rel="noopener">Issues</a> · <a href="https://ko-fi.com/spinstatedev" rel="noopener">Buy me a beer 🍺</a></p>
+  </footer>
+</div>
+<script src="/demo.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "downspout-landing",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "sync-engine": "bun scripts/sync-engine.ts",
+    "build": "bun scripts/build.ts",
+    "dev": "bun run build && bun scripts/serve.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": { "bun-types": "^1.4.5", "typescript": "^7.0.2" }
+}

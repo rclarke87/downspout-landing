@@ -1,0 +1,91 @@
+# Landing page pipeline: test -> build image (docker-build runner) -> deploy (manual, production).
+# The demo bundles the real engine from vendor/ (synced from the app repo with `bun run sync-engine`).
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
+  BUN_INSTALL_CACHE_DIR: $CI_PROJECT_DIR/.cache/bun
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+test:
+  stage: test
+  image: oven/bun:1
+  cache:
+    key:
+      files: [bun.lock]
+    paths: [.cache/bun]
+  script:
+    - bun install --frozen-lockfile
+    - bun test
+    - bun run typecheck
+    - bun run build
+
+build_image:
+  tags: [docker-build]
+  stage: build
+  needs: [test]
+  image:
+    name: docker:27
+    pull_policy: if-not-present
+  services:
+    - name: docker:27-dind
+      pull_policy: if-not-present
+      command: ["--tls=false"]
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    FF_NETWORK_PER_BUILD: "true"
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    - docker build -t $IMAGE_TAG -t $IMAGE_LATEST .
+    # smoke: the container starts, answers its health route, and serves the page with the CSP header
+    - docker run -d --name lp -p 8080:8080 $IMAGE_TAG
+    - for i in $(seq 1 15); do wget -qO- http://docker:8080/healthz && break; sleep 1; done
+    - wget -S -qO- http://docker:8080/ 2>&1 | grep -qi "content-security-policy"
+    - wget -qO- http://docker:8080/ | grep -q "not a budgeting app"
+    - docker push $IMAGE_TAG
+    - docker push $IMAGE_LATEST
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# ── deploy to web01 via _DEPLOY: run ──
+# Needs CI variables: SSH_PRIVATE_KEY_BASE64 (instance level), DEPLOY_HOST and DEPLOY_USER (project, protected)
+deploy_web01:
+  stage: deploy
+  image: alpine:3.22
+  variables:
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  before_script:
+    - apk add --no-cache openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d | ssh-add -
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+  script:
+    # registry password over stdin only (never in a command line / process list)
+    - printf %s "$CI_JOB_TOKEN" | ssh $DEPLOY_USER@$DEPLOY_HOST "docker login -u gitlab-ci-token --password-stdin $CI_REGISTRY"
+    - |
+      ssh $DEPLOY_USER@$DEPLOY_HOST sh -s -- "$IMAGE_TAG" <<'REMOTE'
+      set -e
+      docker pull "$1"
+      docker stop downspout-landing 2>/dev/null || true
+      docker rm downspout-landing 2>/dev/null || true
+      docker run -d --name downspout-landing -p 8003:8080 --restart unless-stopped "$1"
+      docker image prune -f
+      REMOTE
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "curl -fsS -o /dev/null --retry 15 --retry-delay 2 --retry-connrefused --retry-all-errors http://127.0.0.1:8003/healthz"
+  environment:
+    name: web01/downspout-landing
+  when: manual
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

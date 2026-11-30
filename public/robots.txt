@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://downspout.spinstate.dev/sitemap.xml
